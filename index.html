@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双语跟读 · YouTube 双语文稿与英语跟读助手（Chrome 插件）| Magic AI</title>
+<meta name="description" content="看 YouTube 学英语的 Chrome 插件：视频旁实时显示中英双语文稿，点句跳转、单句循环、盲听自测；AI 自动断句翻译，装好送 30 积分，免费试用 30 分钟。">
+<link rel="canonical" href="https://m-aigc.com/yt-bilingual/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="双语跟读 · 把每个 YouTube 视频变成你的英语课">
+<meta property="og:description" content="视频旁实时双语文稿，点句跳转、单句循环、盲听自测，没字幕也能 AI 听写。">
+<meta property="og:image" content="https://m-aigc.com/yt-bilingual/img/og.jpg">
+<meta property="og:url" content="https://m-aigc.com/yt-bilingual/">
+<link rel="icon" href="img/icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"双语跟读：YouTube 双语文稿与英语跟读助手","applicationCategory":"EducationalApplication","operatingSystem":"Chrome","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY","description":"送 30 积分；积分包 ¥9.9 / 600 积分、¥29 / 2000 积分"},"description":"看 YouTube 学英语：视频旁实时双语文稿，点句跳转、单句循环、盲听自测，AI 断句翻译，无字幕也能 AI 听写。","url":"https://m-aigc.com/yt-bilingual/","installUrl":"https://chromewebstore.google.com/detail/jfapafnciolkikjioakfddemmfaplamn","image":"https://m-aigc.com/yt-bilingual/img/og.jpg","publisher":{"@type":"Organization","name":"上海迈几氪信息科技有限公司","url":"https://m-aigc.com/"}}
+</script>
+<style>
+:root{--ink:#1B1B1F;--sub:#4A4A55;--yellow:#FFD93D;--red:#FF5A3C;--mint:#2EC4A6;--sky:#4D8DFF;--pink:#FF8AC0;--paper:#FFFDF5;--green:#1A7F5A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.dots{background-image:radial-gradient(rgba(27,27,31,.12) 2px,transparent 2.5px);background-size:24px 24px}
+.sticker{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:800;text-decoration:none;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:11px 20px;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.off{background:#EEE;color:#777;box-shadow:none;cursor:default;border-style:dashed}
+.btn.off:hover{transform:none;box-shadow:none}
+.tag{display:inline-block;border:2.5px solid var(--ink);border-radius:999px;padding:2px 14px;font-weight:800;font-size:15px;background:#fff}
+.chip{display:inline-block;background:var(--red);color:#fff;border:3.5px solid var(--ink);border-radius:12px;padding:0 12px;transform:rotate(-2deg);margin:0 4px}
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,253,245,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--ink)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.nav .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;text-decoration:none}
+.nav .logo img{width:36px;height:36px;border-radius:9px;border:2.5px solid var(--ink)}
+.nav .sp{flex:1}
+.nav .links a{font-weight:700;font-size:15px;text-decoration:none;margin-left:18px}
+.nav .links a:hover{text-decoration:underline}
+.nav .by{font-size:13px;color:var(--sub);text-decoration:none}
+/* hero */
+.hero{background:var(--yellow);border-bottom:3px solid var(--ink);padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
+.hero h1{font-size:54px;line-height:1.15;font-weight:900;margin:18px 0 0;letter-spacing:-1px}
+.hero .lead{font-size:20px;font-weight:500;margin:18px 0 26px;color:#2A2A30}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero .note{font-size:14px;color:#3A3A40;margin-top:14px}
+.hero .shot{border:3.5px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;background:#fff}
+/* sections */
+section{padding:72px 0}
+h2{font-size:36px;font-weight:900;margin:0 0 10px;line-height:1.25}
+.sec-lead{font-size:18px;color:var(--sub);margin:0 0 36px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.feat{padding:24px}
+.feat .ic{width:52px;height:52px;border-radius:14px;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:12px}
+.feat h3{font-size:21px;margin:0 0 6px}
+.feat p{margin:0;color:var(--sub);font-size:16px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.gallery figure{margin:0}
+.gallery .sticker{overflow:hidden}
+.gallery figcaption{font-weight:700;margin-top:12px;font-size:16px}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lv{padding:24px}
+.lv .n{font-size:44px;font-weight:900;line-height:1}
+.lv h3{font-size:22px;margin:8px 0 6px}
+.lv p{margin:0;color:var(--sub);font-size:16px}
+.steps{counter-reset:s;display:grid;gap:18px;max-width:860px}
+.step{display:flex;gap:18px;padding:22px}
+.step .num{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);font-weight:900;font-size:21px;display:flex;align-items:center;justify-content:center;background:var(--mint)}
+.step:nth-child(2) .num{background:var(--sky);color:#fff}.step:nth-child(3) .num{background:var(--pink)}
+.step h3{margin:0 0 4px;font-size:19px}
+.step p{margin:0;color:var(--sub);font-size:16px}
+code{background:#F1EFE6;border-radius:5px;padding:1px 6px;font-size:14px}
+.price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:900px}
+.price3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1072px}
+.muted-note{color:var(--sub);font-size:15px}
+.plan{padding:26px}
+.plan h3{margin:0;font-size:22px}
+.plan .big{font-size:38px;font-weight:900;margin:6px 0}
+.plan ul{margin:8px 0 0;padding-left:20px;color:var(--sub);font-size:16px}
+.faq{max-width:860px}
+.faq details{border:3px solid var(--ink);border-radius:14px;background:#fff;margin-bottom:12px;padding:0 20px}
+.faq summary{font-weight:800;cursor:pointer;padding:14px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:before{content:"＋ ";color:var(--red)}
+.faq details[open] summary:before{content:"－ "}
+.faq details p{margin:0 0 16px;color:var(--sub);font-size:16px}
+.contact{background:var(--ink);color:#fff;border-top:3px solid var(--ink)}
+.contact h2{color:#fff}
+.contact p{color:#D9D9DE}
+.contact .btn{border-color:#fff;box-shadow:4px 4px 0 var(--yellow)}
+footer{padding:28px 0 40px;font-size:13px;color:var(--sub)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer a{color:var(--sub)}
+.bg-mint{background:#D3F4EC;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.bg-sky{background:#DCE8FF;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+@media (max-width:860px){
+  .hero .wrap,.grid3,.levels,.gallery,.price,.price3{grid-template-columns:1fr}
+  .hero h1{font-size:40px}
+  h2{font-size:28px}
+  .nav .links{display:none}
+  section{padding:52px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/icon.png" alt="">双语跟读</a>
+    <span class="sp"></span>
+    <nav class="links"><a href="#features">功能</a><a href="#how">怎么用</a><a href="#price">费用</a><a href="#faq">常见问题</a></nav>
+    <a class="by" href="https://m-aigc.com/">Magic AI 出品 →</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero dots">
+    <div class="wrap">
+      <div>
+        <span class="tag">Chrome 插件 · 免费试用 30 分钟</span>
+        <h1>看 YouTube<br>就是上<span class="chip">英语课</span></h1>
+        <p class="lead">视频旁边实时显示中英双语文稿：播到哪句，高亮到哪句；点一句就从这句开始播，听不懂就单句循环。</p>
+        <div class="cta">
+          <a class="btn red" href="https://chromewebstore.google.com/detail/jfapafnciolkikjioakfddemmfaplamn" target="_blank" rel="noopener">从 Chrome 应用商店安装</a>
+          <a class="btn" href="#how">看看怎么用</a>
+        </div>
+        <p class="note">支持 Chrome、Edge 等 Chromium 内核浏览器（电脑版）</p>
+      </div>
+      <div class="shot"><img src="img/shot-1.jpg" width="1280" height="800" alt="双语跟读：视频右侧显示双语文稿，当前句高亮"></div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>边看边练，不用切换任何窗口</h2>
+      <p class="sec-lead">打开英文视频，右侧自动出现文稿面板。原有的推荐视频随时可以收起面板看回来。</p>
+      <div class="grid3">
+        <div class="feat sticker"><div class="ic" style="background:#FFD93D">文</div><h3>中英双语文稿</h3><p>英文原句配中文翻译，跟着视频自动滚动、高亮当前句。</p></div>
+        <div class="feat sticker"><div class="ic" style="background:#D3F4EC">👆</div><h3>点句跳转</h3><p>点任意一句，视频从这句开始播放；上一句 / 下一句一键切换。</p></div>
+        <div class="feat sticker"><div class="ic" style="background:#FFD3E6">⟲</div><h3>单句循环</h3><p>一句话反复听，专门磨听不清的连读和吞音，练跟读最顺手。</p></div>
+        <div class="feat sticker"><div class="ic" style="background:#DCE8FF">🙈</div><h3>盲听自测</h3><p>一键遮住英文或中文，先听再看；鼠标移上去可以偷看。</p></div>
+        <div class="feat sticker"><div class="ic" style="background:#FFD93D">AI</div><h3>AI 断句翻译</h3><p>自动字幕没有标点、句子零碎，AI 合成完整句子再翻译，读起来像文章。</p></div>
+        <div class="feat sticker"><div class="ic" style="background:#D3F4EC">⇩</div><h3>导出文稿</h3><p>一键导出 Markdown、SRT 字幕或纯文本，整理成自己的笔记和生词本。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-mint">
+    <div class="wrap">
+      <h2>三级兜底：几乎每个英文视频都有文稿</h2>
+      <p class="sec-lead">不挑视频。作者没传字幕也没关系。</p>
+      <div class="levels">
+        <div class="lv sticker"><div class="n" style="color:var(--sky)">01</div><h3>作者字幕</h3><p>优先用视频作者上传的英文字幕，最准确，加载最快。</p></div>
+        <div class="lv sticker"><div class="n" style="color:var(--mint)">02</div><h3>自动字幕 + AI</h3><p>只有 YouTube 自动字幕时，AI 补标点、断成完整句子并翻译。</p></div>
+        <div class="lv sticker"><div class="n" style="color:var(--pink)">03</div><h3>AI 听写</h3><p>完全没有字幕时，手动开启 AI 听写，边播放边识别，一句一句出现。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>看看实际效果</h2>
+      <p class="sec-lead">文稿面板跟视频并排，不遮挡画面。</p>
+      <div class="gallery">
+        <figure><div class="sticker"><img src="img/shot-2.jpg" width="1280" height="800" loading="lazy" alt="点句跳转、单句循环、遮住中文盲听"></div><figcaption>点句跳转 · 单句循环 · 遮住中文盲听</figcaption></figure>
+        <figure><div class="sticker"><img src="img/shot-3.jpg" width="1280" height="800" loading="lazy" alt="三级兜底：作者字幕、自动字幕加 AI、AI 听写"></div><figcaption>没有字幕的视频，也能 AI 听写</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="bg-sky">
+    <div class="wrap">
+      <h2>3 步开始</h2>
+      <p class="sec-lead">安装后会自动打开使用说明，照着做就行。</p>
+      <div class="steps">
+        <div class="step sticker"><span class="num">1</span><div><h3>安装插件</h3><p>打开 <a href="https://chromewebstore.google.com/detail/jfapafnciolkikjioakfddemmfaplamn" target="_blank" rel="noopener">Chrome 应用商店页面</a>，点「添加至 Chrome」。装好后会自动打开使用说明。</p></div></div>
+        <div class="step sticker"><span class="num">2</span><div><h3>不用任何设置</h3><p>新用户自动送 30 积分（大约 30 分钟视频），不用注册、不用申请 Key。点工具栏上的插件图标可以查看积分、输入兑换码。</p></div></div>
+        <div class="step sticker"><span class="num">3</span><div><h3>打开任意英文视频</h3><p>右侧出现「双语文稿」面板，几十秒内整理成双语句子。看过的视频会缓存，重看秒开。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2>打不开应用商店？手动安装</h2>
+      <p class="sec-lead">优先从应用商店安装，能自动更新。打不开商店时，可以用下面的方法手动安装（不会自动更新）。</p>
+      <div class="steps">
+        <div class="step sticker"><span class="num">1</span><div><h3>下载安装包并解压</h3><p><a class="btn" style="margin:6px 0 4px" href="https://m-aigc.com/yt-bilingual/download/yt-bilingual-v0.4.0.zip" download>⇩ 下载 v0.4.0 安装包</a><br>解压后得到一个 <code>yt-bilingual</code> 文件夹，放在不会被删掉的位置。</p></div></div>
+        <div class="step sticker"><span class="num">2</span><div><h3>打开扩展程序页</h3><p>在地址栏输入 <code>chrome://extensions</code> 回车，打开右上角的「开发者模式」。</p></div></div>
+        <div class="step sticker"><span class="num">3</span><div><h3>加载插件</h3><p>点「加载已解压的扩展程序」，选择刚才的 <code>yt-bilingual</code> 文件夹，安装完成后会自动打开使用说明。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price" class="bg-mint">
+    <div class="wrap">
+      <h2>费用</h2>
+      <p class="sec-lead">1 积分约等于 1 分钟视频的 AI 断句和翻译。同一个视频别人已经整理过的，打开就有，不扣积分。</p>
+      <div class="price price3">
+        <div class="plan sticker"><h3>新用户</h3><div class="big">送 30 积分</div><ul><li>装好就能用，不用注册</li><li>大约够 30 分钟视频</li><li>点句跳转、单句循环、盲听、导出都免费</li></ul></div>
+        <div class="plan sticker" style="background:#FFF6CF"><h3>体验包</h3><div class="big">¥9.9</div><ul><li>600 积分，约 10 小时视频</li><li>兑换码充值，永久有效</li></ul></div>
+        <div class="plan sticker" style="background:#FFE1EE"><h3>常用包</h3><div class="big">¥29</div><ul><li>2000 积分，约 33 小时视频</li><li>兑换码充值，永久有效</li></ul></div>
+      </div>
+      <p style="margin-top:22px"><a class="btn red" href="https://work.weixin.qq.com/kfid/kfc15bfdd70bd2b411e" target="_blank" rel="noopener">微信购买积分</a>　<span class="muted-note">付款后发你兑换码，在插件设置页「兑换码」里输入即可到账，积分永久有效。</span></p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>常见问题</h2>
+      <div class="faq" style="margin-top:24px">
+        <details><summary>需要注册或填 API Key 吗？</summary><p>都不用。插件默认是积分模式，装好自动送 30 积分，用完后买兑换码充值。</p></details>
+        <details><summary>换电脑了，积分还在吗？</summary><p>在插件设置页复制「账户码」，到新电脑上粘贴到「使用已有账户码」，积分就跟过去了。</p></details>
+        <details><summary>AI 听写怎么收费？</summary><p>视频完全没有字幕时才需要 AI 听写，目前需要你自己的火山引擎「豆包语音」Key，按播放时长由火山引擎计费，不扣积分。</p></details>
+        <details><summary>面板显示「广告播放中」？</summary><p>正常。广告期间 YouTube 不加载字幕，广告结束后会自动加载。</p></details>
+        <details><summary>和其他翻译插件冲突吗？</summary><p>不冲突。面板已标记为「不需要翻译」，沉浸式翻译等插件不会重复翻译它；视频画面上的字幕可以在那些插件里关掉。</p></details>
+        <details><summary>AI 听写会自动开始、偷偷扣费吗？</summary><p>不会。默认需要你手动开启；暂停、拖动进度条或关闭页面都会立即停止。</p></details>
+        <details><summary>会收集我的浏览记录吗？</summary><p>不会。插件只在 YouTube 上运行，不下载视频，不收集浏览记录。详见 <a href="privacy.html">隐私政策</a>。</p></details>
+        <details><summary>手机能用吗？</summary><p>目前只支持电脑上的 Chrome、Edge 等浏览器。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <h2>反馈与合作</h2>
+      <p>用着有问题、想要新功能，或者想给团队、学校批量开通，都可以直接联系我们。</p>
+      <p style="margin:22px 0 0;display:flex;flex-wrap:wrap;gap:14px">
+        <a class="btn" href="https://work.weixin.qq.com/kfid/kfc15bfdd70bd2b411e" target="_blank" rel="noopener">微信联系「Magic AI 顾问」</a>
+        <a class="btn" href="tel:18818000553">电话 188 1800 0553</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 上海迈几氪信息科技有限公司 · <a href="https://m-aigc.com/">Magic AI</a> · <a href="privacy.html">双语跟读隐私政策</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">沪ICP备2026043856号-1</a></span>
+    <span>本插件与 YouTube、Google 无关联</span>
+  </div>
+</footer>
+</body>
+</html>

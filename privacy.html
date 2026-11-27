@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>双语跟读 · 隐私政策 / Privacy Policy | Magic AI</title>
+  <link rel="canonical" href="https://m-aigc.com/yt-bilingual/privacy.html">
+  <link rel="icon" href="img/icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin: 0; background: #FFFDF5; color: #1B1B1F; font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    main { max-width: 820px; margin: 0 auto; padding: 48px 24px 64px; }
+    h1 { font-size: 32px; margin: 0 0 6px; }
+    h2 { font-size: 22px; margin: 36px 0 10px; }
+    h3 { font-size: 17px; margin: 22px 0 6px; }
+    .meta { color: #55555E; font-size: 14px; }
+    table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0; }
+    th, td { border: 1px solid #D9D6C8; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #F4F1E4; }
+    hr { border: 0; border-top: 2px solid #1B1B1F; margin: 48px 0 8px; }
+    a { color: #1A7F5A; }
+  </style>
+</head>
+<body>
+<main>
+  <p style="margin:0 0 24px"><a href="./">← 双语跟读 产品主页</a></p>
+  <h1>「双语跟读」隐私政策</h1>
+  <p class="meta">适用于 Chrome 插件「双语跟读：YouTube 双语文稿与英语跟读助手」 · 生效日期：2026 年 11 月 21 日（适用于 0.4.0 及以后版本）<br>
+  开发者：上海迈几氪信息科技有限公司（Magic AI） · 电话 188 1800 0553 · 微信客服「Magic AI 顾问」</p>
+
+  <h2>一句话说明</h2>
+  <p>插件有两种用法。<b>积分模式</b>（默认）：字幕文字发送到我们的积分服务（m-aigc.com）做断句和翻译，我们只保存一个匿名账户和积分记录，不需要也不收集手机号、邮箱等身份信息。<b>使用自己的 Key</b>：Key 只保存在你的浏览器里，字幕直接发送给你选择的 AI 服务，不经过我们的服务器。开启「AI 听写」时，视频声音只发送给火山引擎语音识别。</p>
+
+  <h2>我们处理哪些数据、为什么</h2>
+  <table>
+    <tr><th>数据</th><th>用途</th><th>存放 / 发送到哪里</th></tr>
+    <tr><td>插件设置（翻译语言、显示偏好等）</td><td>记住你的选择</td><td>仅保存在本机浏览器（chrome.storage.local）</td></tr>
+    <tr><td>你填写的 API Key（DeepSeek、火山方舟、豆包语音）</td><td>以你的身份调用对应 AI 服务</td><td>保存在本机浏览器；仅发送给对应服务商的官方接口用于鉴权</td></tr>
+    <tr><td>YouTube 视频的字幕文字、视频标题、视频编号</td><td>AI 加标点、合成完整句子并翻译</td><td>积分模式：发送到 Magic AI 积分服务（m-aigc.com），由我们转交 DeepSeek 处理；自己的 Key 模式：直接发送给 DeepSeek（api.deepseek.com），出错时发送给火山方舟（ark.cn-beijing.volces.com）</td></tr>
+    <tr><td>积分账户：账户码、账户号、积分余额、积分变动记录（时间、用量、对应视频编号、兑换码）</td><td>计算和扣减积分、兑换、客服查询</td><td>账户码保存在你的浏览器里；我们的服务器只保存账户码的加密摘要、账户号和积分记录。账户是匿名的，不关联手机号、邮箱或姓名</td></tr>
+    <tr><td>访问 IP 地址</td><td>防止刷取赠送积分和滥用接口</td><td>在我们的服务器上短期用于频率限制，注册时记录一次</td></tr>
+    <tr><td>整理好的双语文稿（公开视频）</td><td>共享缓存：同一个视频别人再打开时直接显示，不再调用 AI、不扣积分</td><td>积分模式下保存在我们的服务器，按视频编号存放，不显示是谁整理的</td></tr>
+    <tr><td>视频声音（仅当你手动开启「AI 听写」）</td><td>把没有字幕的视频语音转成英文文稿</td><td>实时发送给火山引擎语音识别（openspeech.bytedance.com），只发送开启后实际播放的部分</td></tr>
+    <tr><td>处理好的双语文稿</td><td>重看同一视频时直接显示，不再重复调用 AI</td><td>仅缓存在本机浏览器，最多保留最近 300 个视频</td></tr>
+  </table>
+
+  <h2>我们不做的事</h2>
+  <ul>
+    <li>不收集你的姓名、联系方式、位置、浏览记录或在其他网站上的活动；积分账户不需要注册信息。</li>
+    <li>不出售、不出租、不转让任何用户数据，不用于广告或信用评估。</li>
+    <li>不下载 YouTube 视频，不在 YouTube 以外的网站运行。</li>
+    <li>不执行任何远程代码；插件的全部代码都包含在安装包内。</li>
+  </ul>
+
+  <h2>第三方服务</h2>
+  <p>积分模式下，我们把字幕文字转交 DeepSeek 处理，只传字幕内容和视频标题，不传你的账户信息。上述 AI 服务由第三方提供，它们如何处理收到的数据，以其各自的隐私政策为准：<a href="https://www.deepseek.com" target="_blank" rel="noopener">DeepSeek</a>、<a href="https://www.volcengine.com" target="_blank" rel="noopener">火山引擎（火山方舟、豆包语音）</a>。你使用自己的 API Key 调用这些服务，相关费用由服务商向你收取。</p>
+
+  <h2>如何删除数据</h2>
+  <ul>
+    <li>在插件设置页点击「清空缓存」，删除所有已缓存的文稿。</li>
+    <li>在设置页删除已填写的 API Key 并保存。</li>
+    <li>卸载插件会删除它保存在本机浏览器中的全部数据（包括账户码，请先在设置页复制保存，否则积分无法找回）。</li>
+    <li>需要删除服务器上的积分账户和记录，请联系我们并提供账户号。</li>
+  </ul>
+
+  <h2>政策变更</h2>
+  <p>如果今后版本改变了数据的处理方式，我们会更新本政策并在插件内提示你。</p>
+
+  <h2>联系我们</h2>
+  <p>对本政策或插件的数据处理有任何疑问，可以通过以下方式联系我们，我们会在 15 个工作日内答复：</p>
+  <ul>
+    <li>电话：188 1800 0553</li>
+    <li>微信客服「Magic AI 顾问」：<a href="https://work.weixin.qq.com/kfid/kfc15bfdd70bd2b411e" target="_blank" rel="noopener">点此在微信中联系</a></li>
+    <li>地址：上海市浦东新区民生路1403号信息大厦14F</li>
+    <li>产品主页：<a href="https://m-aigc.com/yt-bilingual/" target="_blank" rel="noopener">https://m-aigc.com/yt-bilingual/</a></li>
+  </ul>
+
+  <hr>
+
+  <h1>Privacy Policy</h1>
+  <p class="meta">"双语跟读 (Bilingual Shadowing) — bilingual transcript for YouTube" Chrome extension · Effective 21 November 2026 (version 0.4.0 and later)<br>
+  Developer: Shanghai Maijike Information Technology Co., Ltd. (Magic AI) · Phone +86 188 1800 0553</p>
+
+  <h3>Summary</h3>
+  <p>The extension works in two ways. In <b>credits mode</b> (default), caption text is sent to our credits service (m-aigc.com) for punctuation and translation; we keep only an anonymous account and its credit records — no phone number, email or name is needed or collected. With <b>your own API key</b>, the key stays in your browser and captions go directly to the AI service you choose, not through our servers. Only when you turn on AI dictation is video audio sent to a speech-recognition service.</p>
+
+  <h3>Data we handle</h3>
+  <table>
+    <tr><th>Data</th><th>Purpose</th><th>Where it is stored / sent</th></tr>
+    <tr><td>Extension settings</td><td>Remember your preferences</td><td>Your browser only (chrome.storage.local)</td></tr>
+    <tr><td>API keys you enter (DeepSeek, Volcengine Ark, Doubao Speech)</td><td>Call those services on your behalf</td><td>Your browser; sent only to the provider's official endpoint for authentication</td></tr>
+    <tr><td>YouTube caption text, video title and video ID</td><td>Punctuate, merge into sentences, translate</td><td>Credits mode: our credits service (m-aigc.com), which forwards it to DeepSeek. Own-key mode: DeepSeek (api.deepseek.com); Volcengine Ark (ark.cn-beijing.volces.com) as fallback</td></tr>
+    <tr><td>Credits account: account token, account ID, balance, credit history (time, usage, video ID, redeem codes)</td><td>Charge and top up credits, customer support</td><td>The token stays in your browser; our server stores only a hash of it plus the account ID and credit records. Accounts are anonymous</td></tr>
+    <tr><td>IP address</td><td>Prevent abuse of free credits and the API</td><td>Used briefly on our server for rate limiting; recorded once at sign-up</td></tr>
+    <tr><td>Processed bilingual transcripts of public videos</td><td>Shared cache, so the next viewer gets it without new AI calls</td><td>Stored on our server by video ID, without showing who created it</td></tr>
+    <tr><td>Video audio (only when you turn on AI dictation)</td><td>Transcribe videos that have no captions</td><td>Volcengine speech recognition (openspeech.bytedance.com), only the part played after you turn it on</td></tr>
+    <tr><td>Processed transcripts</td><td>Show them again without new AI calls</td><td>Cached in your browser only, up to the 300 most recent videos</td></tr>
+  </table>
+
+  <h3>What we do not do</h3>
+  <ul>
+    <li>No collection of names, contact details, location, browsing history or activity on other sites.</li>
+    <li>No selling, renting or transferring of user data; no use for advertising or creditworthiness.</li>
+    <li>No video downloading; the extension runs only on YouTube.</li>
+    <li>No remote code; all code ships inside the extension package.</li>
+  </ul>
+
+  <h3>Deleting your data</h3>
+  <p>Use "Clear cache" in the settings page, remove your API keys and save, or uninstall the extension to delete everything it stored in your browser (copy your account token first, or the credits cannot be recovered). To delete your credits account and records on our server, contact us with your account ID.</p>
+
+  <h3>Contact</h3>
+  <p>Phone: +86 188 1800 0553 · Address: 14F Information Tower, 1403 Minsheng Road, Pudong, Shanghai, China · Website: <a href="https://m-aigc.com/yt-bilingual/">m-aigc.com/yt-bilingual</a></p>
+
+  <h3>Changes</h3>
+  <p>If a future version changes how data is handled, we will update this policy and notify you in the extension.</p>
+</main>
+</body>
+</html>
